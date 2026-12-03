@@ -1,0 +1,25 @@
+{
+  "name": "Hanin Cooking - Nasi Daun Jeruk",
+  "short_name": "Hanin Cooking",
+  "description": "Pesan Nasi Daun Jeruk hangat dan lauk rumahan Hanin Cooking cepat tanpa antre.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F5EE",
+  "theme_color": "#0F241D",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F241D'/%3E%3Cpath d='M160 330c0-75 65-145 192-155-10 127-80 192-155 192-22 0-37-15-37-37z' fill='%23E85D2A'/%3E%3Cpath d='M195 315c35-40 80-75 130-100' stroke='%23F8F5EE' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F241D'/%3E%3Cpath d='M160 330c0-75 65-145 192-155-10 127-80 192-155 192-22 0-37-15-37-37z' fill='%23E85D2A'/%3E%3Cpath d='M195 315c35-40 80-75 130-100' stroke='%23F8F5EE' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
