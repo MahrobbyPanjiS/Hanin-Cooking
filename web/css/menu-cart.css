@@ -1,0 +1,826 @@
+/* Sticky Category Bar (Beranda) */
+.category-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(248, 245, 238, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.search-box {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.search-box:focus {
+  border-color: var(--emerald-dark);
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab administrasi satu baris yang dapat digeser secara horizontal. */
+.admin-nav-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  white-space: nowrap;
+  overscroll-behavior-x: contain;
+  padding: 5px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(15, 36, 29, 0.1);
+  border-radius: 16px;
+  background: rgba(15, 36, 29, 0.05);
+}
+
+.admin-nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-chip:hover {
+  border-color: var(--emerald-dark);
+  color: var(--emerald-dark);
+}
+
+.cat-chip.active {
+  background: var(--emerald-dark);
+  color: #FFFDF9;
+  border-color: var(--emerald-dark);
+}
+
+.admin-nav-tabs .cat-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid rgba(15, 36, 29, 0.1);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #3A4C45;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.admin-nav-tabs .cat-chip:hover:not(.active) {
+  border-color: rgba(15, 36, 29, 0.3);
+  color: var(--emerald-dark);
+}
+
+.admin-nav-tabs .cat-chip.active {
+  border-color: var(--emerald-dark);
+  background: var(--emerald-dark);
+  color: #FAF7F0;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 36, 29, 0.16);
+}
+
+/* Daftar Kartu Menu */
+.section-wrap {
+  padding: 14px 16px;
+}
+
+.section-heading {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(125% 95% at 100% 100%, rgba(27, 107, 77, 0.085) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(90% 80% at 0% 0%, rgba(234, 179, 8, 0.05) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBF9F2 100%);
+  border: 1px solid rgba(22, 91, 64, 0.14);
+  border-radius: 18px;
+  padding: 13px 12px 12px;
+  box-shadow:
+    0 3px 12px rgba(15, 36, 29, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.14s ease;
+}
+
+/* Garis aksen atas bernuansa daun jeruk & rempah */
+.menu-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 101, 52, 0.55) 0%,
+    rgba(101, 163, 13, 0.45) 55%,
+    rgba(234, 179, 8, 0.35) 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.menu-card.in-cart {
+  border-color: rgba(21, 128, 61, 0.48);
+  box-shadow:
+    inset 4px 0 0 #1B6B4D,
+    0 7px 20px -6px rgba(15, 36, 29, 0.16);
+  background:
+    radial-gradient(115% 95% at 100% 100%, rgba(27, 107, 77, 0.13) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(180deg, #FFFFFF 0%, #F1F9F4 100%);
+}
+
+.menu-card.in-cart::before {
+  opacity: 1;
+}
+
+.menu-card.sold-out {
+  opacity: 0.62;
+}
+
+.menu-unavailable-divider {
+  margin: 6px 2px 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(22, 91, 64, 0.28);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+/* Ornamen Daun Jeruk Purut Kembar di Pojok Kartu */
+.menu-card-leaf-accent {
+  position: absolute;
+  right: -8px;
+  bottom: -10px;
+  width: 108px;
+  height: 108px;
+  color: #166534;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(-10deg);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.menu-card.in-cart .menu-card-leaf-accent {
+  opacity: 0.22;
+  transform: rotate(-3deg) scale(1.07);
+}
+
+.menu-stamp-badge {
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 60%, #FEF3C7 100%);
+  color: #065F46;
+  border: 1px solid rgba(6, 95, 70, 0.28);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8.5px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(6, 95, 70, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.menu-stamp-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.25) 38%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(254, 240, 138, 0.45) 56%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: translateX(-160%);
+  animation: stampSheenSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.menu-stamp-badge > span {
+  position: relative;
+  z-index: 1;
+}
+
+.menu-stamp-badge svg {
+  position: relative;
+  z-index: 1;
+  color: #0D7A52;
+  flex-shrink: 0;
+}
+
+.menu-card.sold-out .menu-stamp-badge::after {
+  display: none;
+  animation: none;
+}
+
+@keyframes stampSheenSweep {
+  0%,
+  55% {
+    transform: translateX(-160%);
+  }
+  85%,
+  100% {
+    transform: translateX(160%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-stamp-badge::after {
+    animation: none;
+  }
+}
+
+.menu-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.menu-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 15px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 215, 122, 0.28) 0%, transparent 56%),
+    linear-gradient(145deg, #143629 0%, #245943 100%);
+  border: 1.5px solid rgba(22, 91, 64, 0.22);
+  box-shadow:
+    0 3px 8px rgba(15, 36, 29, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFDF9;
+  position: relative;
+}
+
+.menu-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.menu-card.in-cart .menu-thumb img {
+  transform: scale(1.03);
+}
+
+.menu-thumb-emoji {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+}
+
+.menu-thumb-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 5px;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFDF9;
+}
+
+.menu-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  line-height: 1.28;
+}
+
+.menu-desc {
+  margin: 4px 0 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.menu-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menu-price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--emerald-dark);
+}
+
+.menu-quota {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.menu-quota.low {
+  color: var(--sambal-orange);
+}
+
+/* Tombol Quick-Add & Stepper */
+.btn-add {
+  border: none;
+  background: linear-gradient(180deg, #F06533 0%, #DF5220 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(232, 93, 42, 0.24);
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-add:active {
+  transform: scale(0.93);
+}
+
+.btn-add:disabled {
+  background: #B8B2A6;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(15, 36, 29, 0.16);
+  padding: 4px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.stepper.compact {
+  gap: 7px;
+  padding: 3px 5px;
+}
+
+.stepper-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--emerald-dark);
+  color: #FFFDF9;
+  font-size: 16px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.stepper-btn:active {
+  transform: scale(0.88);
+}
+
+.stepper.compact .stepper-btn {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+}
+
+.stepper-qty {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  min-width: 16px;
+  text-align: center;
+}
+
+.item-note-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.item-note-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.item-note-input {
+  width: 100%;
+  padding: 7px 10px 7px 29px;
+  border-radius: 10px;
+  border: 1px dashed rgba(15, 36, 29, 0.22);
+  background: rgba(255, 253, 249, 0.92);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.item-note-input:focus {
+  border-style: solid;
+  border-color: var(--sambal-orange);
+  background: #FFFFFF;
+}
+
+/* Floating Cart Bar ("Pesan Sekarang" + Ikon Keranjang + Animasi Idle & Item Masuk) */
+.floating-cart {
+  position: fixed;
+  bottom: 98px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 452px;
+  background:
+    radial-gradient(100% 120% at 100% 0%, rgba(232, 93, 42, 0.16) 0%, rgba(15, 36, 29, 0) 55%),
+    linear-gradient(145deg, rgba(13, 34, 27, 0.95) 0%, rgba(21, 51, 40, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #FFFDF9;
+  padding: 11px 14px;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 189, 0.2),
+    0 12px 28px -4px rgba(10, 26, 20, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 35;
+  cursor: pointer;
+  border: 1px solid rgba(255, 215, 122, 0.26);
+  overflow: visible;
+  animation: cartIdleFloat 3.6s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+
+.floating-cart:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+/* Kilatan cahaya saat item baru masuk */
+.floating-cart::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 215, 122, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+.floating-cart.is-bumping {
+  animation: cartBumpSpring 0.52s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.floating-cart.is-bumping::before {
+  animation: cartRimFlash 0.55s ease-out;
+}
+
+@keyframes cartIdleFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 189, 0.2),
+      0 12px 28px -4px rgba(10, 26, 20, 0.34);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-2.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 189, 0.28),
+      0 16px 32px -4px rgba(10, 26, 20, 0.42);
+  }
+}
+
+@keyframes cartBumpSpring {
+  0% {
+    transform: translateX(-50%) scale(1);
+  }
+  28% {
+    transform: translateX(-50%) scale(1.038) translateY(-3px);
+  }
+  62% {
+    transform: translateX(-50%) scale(0.99);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes cartRimFlash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.cart-summary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cart-count-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 253, 249, 0.82);
+}
+
+.cart-live-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  animation: cartDotPulse 2.2s ease-out infinite;
+}
+
+@keyframes cartDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+.cart-total-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #FFFDF9;
+  transform-origin: left center;
+}
+
+.floating-cart.is-bumping .cart-total-label {
+  animation: cartTextPop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+@keyframes cartTextPop {
+  0% {
+    transform: scale(1);
+    color: #FFFDF9;
+  }
+  35% {
+    transform: scale(1.1);
+    color: #FFD77A;
+  }
+  100% {
+    transform: scale(1);
+    color: #FFFDF9;
+  }
+}
+
+.cart-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F26836 0%, #DF511F 100%);
+  color: #FFFFFF;
+  padding: 9.5px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px rgba(232, 93, 42, 0.42);
+  animation: cartCtaIdleGlow 3.2s ease-in-out infinite;
+}
+
+/* Kilau cahaya menyapu tombol Pesan Sekarang saat idle */
+.cart-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -65%;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: cartCtaIdleSheen 4.4s ease-in-out infinite;
+}
+
+@keyframes cartCtaIdleGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 4px 14px rgba(232, 93, 42, 0.38);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 6px 20px rgba(232, 93, 42, 0.62);
+  }
+}
+
+@keyframes cartCtaIdleSheen {
+  0%, 58% {
+    transform: skewX(-22deg) translateX(0);
+  }
+  88%, 100% {
+    transform: skewX(-22deg) translateX(420%);
+  }
+}
+
+.cart-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: bottom center;
+  animation: cartIconIdleNudge 4.4s ease-in-out infinite;
+}
+
+.floating-cart.is-bumping .cart-cta-icon {
+  animation: cartIconShake 0.52s ease;
+}
+
+@keyframes cartIconIdleNudge {
+  0%, 62%, 100% {
+    transform: rotate(0deg);
+  }
+  68% {
+    transform: rotate(-11deg) scale(1.08);
+  }
+  74% {
+    transform: rotate(9deg) scale(1.08);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes cartIconShake {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-18deg) scale(1.22);
+  }
+  45% {
+    transform: rotate(15deg) scale(1.18);
+  }
+  70% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Badge "+1" Melayang Saat Item Masuk Keranjang */
+.cart-plus-one {
+  position: absolute;
+  right: 26px;
+  top: -10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFD77A;
+  color: #0F241D;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cart-plus-one.show {
+  animation: cartFloatPlusOne 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cartFloatPlusOne {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.75);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cart,
+  .cart-live-dot,
+  .cart-cta,
+  .cart-cta::after,
+  .cart-cta-icon {
+    animation: none;
+  }
+}

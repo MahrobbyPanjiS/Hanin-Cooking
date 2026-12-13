@@ -1,0 +1,589 @@
+/* Drag & Drop Upload Zone */
+.dropzone-box {
+  border: 2px dashed #9EB3A9;
+  border-radius: 14px;
+  background: #F4F8F6;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dropzone-box:hover,
+.dropzone-box.drag-over {
+  border-color: var(--emerald-dark);
+  background: var(--emerald-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 36, 29, 0.08);
+}
+
+.dropzone-box:active {
+  transform: scale(0.99);
+}
+
+.dropzone-preview {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin: 0 auto 8px;
+  display: block;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==================== KEYFRAMES MEJA KASIR & TIKET DAPUR ==================== */
+@keyframes adminTicketPrint {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scaleY(0.92);
+    filter: brightness(1.04);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(3px) scaleY(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes adminStampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.75) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(3deg);
+  }
+  82% {
+    transform: scale(1.04) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+@keyframes adminCardStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes adminPanelSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kasirLivePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes statHighlightFlash {
+  0% {
+    background-color: #FEF3C7;
+    transform: translateY(-2px);
+  }
+  100% {
+    background-color: var(--bg-card);
+    transform: translateY(0);
+  }
+}
+
+/* ==================== TOPBAR KASIR & DAPUR ==================== */
+.staff-topbar {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 6px,
+      transparent 6px,
+      transparent 14px
+    ),
+    linear-gradient(160deg, #0B1D17 0%, #15362B 100%);
+  color: #FFFDF9;
+  padding: 15px 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 3px solid var(--sambal-orange);
+  box-shadow: 0 6px 20px rgba(11, 29, 23, 0.22);
+}
+
+.kasir-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 253, 249, 0.1);
+  border: 1px solid rgba(255, 215, 122, 0.3);
+  color: #FFD77A;
+  margin-bottom: 4px;
+}
+
+.kasir-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  animation: kasirLivePulse 2.2s infinite ease-in-out;
+}
+
+.kasir-title-main {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kasir-subtitle {
+  font-size: 11.5px;
+  color: rgba(255, 253, 249, 0.76);
+  margin-top: 2px;
+}
+
+/* ==================== LOGIN GATE KASIR ==================== */
+.kasir-login-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1.5px solid #D5CEC0;
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: 0 10px 28px rgba(15, 36, 29, 0.1);
+  margin-top: 14px;
+  animation: adminCardStagger 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kasir-login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--emerald-dark) 0px,
+    var(--emerald-dark) 12px,
+    var(--sambal-orange) 12px,
+    var(--sambal-orange) 24px
+  );
+}
+
+/* ==================== PAPAN RINGKASAN KEUANGAN (REGISTER LEDGER) ==================== */
+.kasir-ledger-board {
+  background: #10261F;
+  border: 1px solid #244B3E;
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 22px rgba(15, 36, 29, 0.14);
+}
+
+.kasir-ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding: 0 2px;
+  color: rgba(255, 253, 249, 0.8);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid #DDD5C7;
+  border-top: 3px solid var(--emerald-mid);
+  border-radius: 12px;
+  padding: 10px 9px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+.stat-card.stat-cost {
+  border-top-color: var(--sambal-orange);
+}
+
+.stat-card.stat-profit {
+  background: #F0FAF4;
+  border-color: #9ED8B9;
+  border-top-color: #16A34A;
+}
+
+.stat-card.is-updated {
+  animation: statHighlightFlash 0.85s ease-out;
+}
+
+.stat-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-top: 4px;
+  color: var(--emerald-dark);
+  letter-spacing: -0.02em;
+}
+
+.stat-card.stat-profit .stat-val {
+  color: #15803D;
+}
+
+.kasir-margin-bar-wrap {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.kasir-margin-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: rgba(255, 253, 249, 0.85);
+  margin-bottom: 5px;
+}
+
+.kasir-margin-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.kasir-margin-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ADE80 0%, #FACC15 100%);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== TRANSISI PANEL TAB ADMIN ==================== */
+.admin-tab-panel {
+  will-change: transform, opacity;
+}
+
+.admin-tab-panel.animate-panel-enter {
+  animation: adminPanelSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.admin-stagger-item {
+  animation: adminCardStagger 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-i, 0) * 38ms);
+}
+
+/* ==================== TIKET STRUK DAPUR / ORDER ADMIN ==================== */
+.admin-order-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 93, 42, 0.04) 0%, transparent 45%),
+    var(--bg-card);
+  border: 1.5px solid #DDD4C4;
+  border-left: 5px solid var(--emerald-dark);
+  border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: 0 3px 10px rgba(15, 36, 29, 0.06);
+  margin-bottom: 12px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
+}
+
+.admin-order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 36, 29, 0.1);
+}
+
+.admin-order-card.is-new-ticket {
+  animation: adminTicketPrint 0.48s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+  box-shadow: 0 8px 24px rgba(232, 93, 42, 0.2);
+}
+
+.admin-order-card.status-queued {
+  border-left-color: #D97706;
+}
+
+.admin-order-card.status-cooking {
+  border-left-color: var(--sambal-orange);
+}
+
+.admin-order-card.status-delivering {
+  border-left-color: #2563EB;
+}
+
+.admin-order-card.status-completed {
+  border-left-color: var(--success);
+}
+
+.admin-order-card.status-cancelled {
+  border-left-color: var(--danger);
+  opacity: 0.78;
+}
+
+.ticket-queue-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--emerald-dark);
+  color: #FFD77A;
+  letter-spacing: 0.02em;
+}
+
+.ticket-new-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--sambal-orange);
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+}
+
+.admin-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1.5px dashed #D8CFC0;
+}
+
+.admin-order-items {
+  background: #F7F3E9;
+  border: 1px solid #EAE2D3;
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin: 9px 0;
+  font-size: 13px;
+}
+
+.ticket-receipt-divider {
+  border: none;
+  border-top: 1.5px dashed #D5CCBC;
+  margin: 8px 0;
+}
+
+.admin-order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* ==================== STEMPEL STATUS TINTA WARUNG ==================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  transform: rotate(-1.5deg);
+}
+
+.badge.is-stamped {
+  animation: adminStampSlam 0.38s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.badge-queued {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-cooking {
+  background: #FDECE6;
+  color: #C2410C;
+}
+
+.badge-delivering {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.badge-completed {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.badge-cancelled {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+/* ==================== RESPONS TAKTIL TOMBOL & FORM ADMIN ==================== */
+.staff-mode .btn-primary,
+.staff-mode .btn-secondary,
+.staff-mode .btn-danger-outline,
+.staff-mode .cat-chip {
+  transition: transform 0.12s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.staff-mode .btn-primary:active,
+.staff-mode .btn-secondary:active,
+.staff-mode .btn-danger-outline:active,
+.staff-mode .cat-chip:active {
+  transform: scale(0.95);
+}
+
+.staff-mode .form-input,
+.staff-mode .form-select,
+.staff-mode .form-textarea {
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.staff-mode .form-input:focus,
+.staff-mode .form-select:focus,
+.staff-mode .form-textarea:focus {
+  border-color: var(--emerald-dark);
+  box-shadow: 0 0 0 3px rgba(15, 36, 29, 0.12);
+}
+
+.kasir-section-card {
+  background: var(--bg-card);
+  border: 1.5px solid #DFD7C8;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 12px rgba(15, 36, 29, 0.05);
+  margin-bottom: 12px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kasir-section-card:hover {
+  box-shadow: 0 6px 18px rgba(15, 36, 29, 0.08);
+}
+
+.kasir-voucher-ticket {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px dashed #C7BDAA;
+  border-left: 5px solid var(--gold-accent);
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 10px rgba(15, 36, 29, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kasir-voucher-ticket:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(15, 36, 29, 0.09);
+}
+
+/* Tombol Mode Layar Tetap Nyala (Screen Wake Lock Kasir) */
+.wake-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.wake-lock-btn:active {
+  transform: scale(0.95);
+}
+
+.wake-lock-btn.is-off {
+  background: #F3F4F6;
+  color: #374151;
+  border-color: #D1D5DB;
+}
+
+.wake-lock-btn.is-on {
+  background: #DCFCE7;
+  color: #14532D;
+  border-color: #4ADE80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28);
+}
+
+.wake-lock-btn.is-standby {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FBBF24;
+}
+
+.wake-lock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.wake-lock-btn.is-on .wake-lock-dot {
+  background: #16A34A;
+  box-shadow: 0 0 6px #16A34A;
+}
+
+.wake-lock-btn.is-standby .wake-lock-dot {
+  background: #D97706;
+}

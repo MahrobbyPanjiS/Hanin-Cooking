@@ -1,0 +1,597 @@
+/* History & Live Tracker */
+.card-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+}
+
+.date-divider {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  background: var(--emerald-soft);
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin: 14px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.live-tracker-card {
+  background: linear-gradient(155deg, var(--emerald-dark) 0%, #1C4235 100%);
+  color: #FFFDF9;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.queue-badge {
+  display: inline-block;
+  background: var(--sambal-orange);
+  color: #FFFFFF;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 10px;
+}
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.step-pill {
+  text-align: center;
+  padding: 7px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.step-pill.done {
+  background: #238A62;
+  color: #FFFFFF;
+}
+
+.step-pill.current {
+  background: var(--sambal-orange);
+  color: #FFFFFF;
+}
+
+/* Profile & Loyalty Stamp Card */
+.member-card {
+  background:
+    radial-gradient(120% 90% at 95% 0%, rgba(232, 180, 76, 0.2) 0%, rgba(232, 180, 76, 0) 56%),
+    radial-gradient(90% 80% at 0% 100%, rgba(34, 139, 98, 0.22) 0%, rgba(34, 139, 98, 0) 60%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(155deg, #0D221B 0%, #15372B 52%, #0E251D 100%);
+  color: #FFFDF9;
+  border-radius: 22px;
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 122, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 241, 204, 0.22),
+    0 14px 28px -12px rgba(10, 28, 22, 0.55);
+}
+
+.member-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.member-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: rgba(255, 236, 189, 0.78);
+}
+
+.member-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #FFD77A;
+  box-shadow: 0 0 8px rgba(255, 215, 122, 0.85);
+  flex-shrink: 0;
+}
+
+.member-card-name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-top: 4px;
+  color: #FFFDF9;
+}
+
+.member-stamp-counter {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.member-stamp-count-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #FFD77A;
+}
+
+.member-stamp-number {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(255, 215, 122, 0.28);
+}
+
+.member-stamp-unit {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 224, 150, 0.9);
+}
+
+.member-claim-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.member-claim-status-pill.ready {
+  background: rgba(35, 178, 120, 0.2);
+  color: #8CF0C3;
+  border-color: rgba(140, 240, 195, 0.36);
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.stamp-slot {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 238, 196, 0.22);
+  background: rgba(7, 20, 15, 0.42);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.34);
+  display: grid;
+  place-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 247, 228, 0.38);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stamp-slot.filled {
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: rgba(255, 215, 122, 0.75);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 226, 150, 0.32) 0%, rgba(196, 138, 30, 0.18) 62%, rgba(15, 36, 29, 0.55) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.45),
+    0 4px 10px -3px rgba(8, 22, 17, 0.55);
+  color: #FFD77A;
+  font-size: 16px;
+}
+
+.stamp-slot.filled img,
+.stamp-slot.filled .stamp-fallback-mark {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(10, 24, 18, 0.45));
+}
+
+/* Sweeping Diagonal Highlighter Effect pada Stamp Terkumpul */
+.stamp-slot.filled::after {
+  content: "";
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: -95%;
+  width: 68%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 246, 214, 0.14) 24%,
+    rgba(255, 252, 238, 0.72) 50%,
+    rgba(255, 215, 122, 0.22) 76%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-24deg) translateX(0);
+  animation: stampSweepHighlight 3.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  animation-delay: calc(var(--stamp-idx, 0) * 0.16s);
+}
+
+@keyframes stampSweepHighlight {
+  0%, 10% {
+    transform: skewX(-24deg) translateX(0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  44% {
+    transform: skewX(-24deg) translateX(360%);
+    opacity: 0.95;
+  }
+  52%, 100% {
+    transform: skewX(-24deg) translateX(360%);
+    opacity: 0;
+  }
+}
+
+.member-reward-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 13px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 215, 122, 0.14);
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: rgba(255, 253, 249, 0.9);
+}
+
+.member-reward-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(255, 215, 122, 0.16);
+  color: #FFD77A;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.member-claim-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.member-claim-btn.is-ready {
+  background: linear-gradient(180deg, #FFE49E 0%, #F2C154 100%);
+  color: #0D231B;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 6px 16px -4px rgba(242, 193, 84, 0.38);
+}
+
+.member-claim-btn.is-ready:active {
+  transform: scale(0.985);
+}
+
+.member-claim-btn.is-ready::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.52),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: claimBtnSheen 4.2s ease-in-out infinite;
+}
+
+@keyframes claimBtnSheen {
+  0%, 55% {
+    transform: skewX(-22deg) translateX(0);
+  }
+  85%, 100% {
+    transform: skewX(-22deg) translateX(420%);
+  }
+}
+
+.member-claim-btn.is-locked {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 253, 249, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: not-allowed;
+}
+
+/* Perforated Ticket Stub Divider & Voucher Wallet */
+.member-stub-divider {
+  position: relative;
+  height: 16px;
+  margin: 14px -18px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.member-stub-divider::before,
+.member-stub-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #091712;
+  border: 1px solid rgba(255, 215, 122, 0.22);
+}
+
+.member-stub-divider::before {
+  left: -8px;
+}
+
+.member-stub-divider::after {
+  right: -8px;
+}
+
+.member-stub-line {
+  width: 100%;
+  border-top: 1.5px dashed rgba(255, 224, 150, 0.22);
+  margin: 0 12px;
+}
+
+.member-voucher-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.member-voucher-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8CF0C3;
+}
+
+.member-voucher-count-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: rgba(140, 240, 195, 0.14);
+  color: #8CF0C3;
+  border: 1px solid rgba(140, 240, 195, 0.26);
+}
+
+.member-voucher-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 215, 122, 0.34);
+  margin-bottom: 5px;
+  font-size: 11.5px;
+}
+
+.member-voucher-empty {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(255, 253, 249, 0.72);
+  background: rgba(7, 20, 15, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-slot.filled::after,
+  .member-claim-btn.is-ready::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Promo & Event Banner Carousel (Profile) */
+.promo-carousel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+
+.promo-carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--emerald-dark);
+}
+
+.promo-carousel-viewport {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #122B22;
+}
+
+.promo-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.promo-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.promo-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #153328;
+}
+
+.promo-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.promo-slide-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  background: rgba(15, 36, 29, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.promo-slide-badge.tag-promo {
+  background: rgba(217, 78, 31, 0.92);
+}
+
+.promo-slide-badge.tag-event {
+  background: rgba(30, 64, 175, 0.9);
+}
+
+.promo-slide-badge.tag-menu-baru {
+  background: rgba(21, 128, 61, 0.92);
+}
+
+.promo-slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 12px 10px;
+  background: linear-gradient(to top, rgba(10, 24, 19, 0.88) 0%, rgba(10, 24, 19, 0.45) 60%, transparent 100%);
+  color: #FFFDF9;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.promo-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 36, 29, 0.62);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.promo-nav-btn.prev {
+  left: 8px;
+}
+
+.promo-nav-btn.next {
+  right: 8px;
+}
+
+.promo-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.promo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(15, 36, 29, 0.22);
+  cursor: pointer;
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.promo-dot.active {
+  width: 20px;
+  background: var(--sambal-orange);
+}

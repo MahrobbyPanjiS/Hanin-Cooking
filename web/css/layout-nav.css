@@ -1,0 +1,310 @@
+/* Banner Wajib Aktifkan Notifikasi */
+.notif-banner {
+  background: linear-gradient(90deg, #163329 0%, #224C3D 100%);
+  color: #FFFDF9;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.notif-banner-btn {
+  flex-shrink: 0;
+  border: none;
+  background: var(--blue-glow);
+  color: #082F49;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+/* Header Toko */
+.store-header {
+  background: linear-gradient(155deg, var(--emerald-dark) 0%, var(--emerald-mid) 100%);
+  color: #FFFDF9;
+  padding: 18px 16px 20px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.12);
+  border: 1px solid rgba(255, 253, 249, 0.18);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: rgba(255, 253, 249, 0.78);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.status-pill.open {
+  background: rgba(30, 122, 86, 0.28);
+  color: #8CF0C3;
+  border: 1px solid rgba(140, 240, 195, 0.35);
+}
+
+.status-pill.closed {
+  background: rgba(201, 59, 59, 0.28);
+  color: #FFB4B4;
+  border: 1px solid rgba(255, 180, 180, 0.35);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.announcement-bar {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 249, 0.1);
+  font-size: 12.5px;
+  color: #F4EFE6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mode Pesanan Switcher (Antar / Ambil) */
+.mode-switch {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(0, 0, 0, 0.24);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 253, 249, 0.75);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mode-btn.active {
+  background: #FFFDF9;
+  color: var(--emerald-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Ruang bawah tambahan pada layar Dapur & Management agar tidak tertutup navbar */
+.app-shell.staff-mode {
+  padding-bottom: 92px;
+}
+
+/* ==================== NAVIGASI SPOTLIGHT FROSTED GLASS (3 / 4 / 5 MENU) ==================== */
+.bottom-nav-wrap {
+  position: fixed;
+  bottom: 10px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(94%, 440px);
+  z-index: 45;
+  pointer-events: auto;
+}
+
+.glass-nav {
+  --nav-cols: 3;
+  position: relative;
+  height: 60px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 36, 29, 0.62);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 12px 32px rgba(10, 26, 21, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  display: grid;
+  grid-template-columns: repeat(var(--nav-cols, 3), minmax(0, 1fr));
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Penanda lampu sorot (Spotlight) yang meluncur mengikuti tab aktif */
+.glass-nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: calc((100% - 12px) / var(--nav-cols, 3));
+  background: transparent;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Sumber lampu horizontal bercahaya di bibir atas navbar */
+.glass-nav-indicator::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3.5px;
+  border-radius: 0 0 6px 6px;
+  background: #A7F3D0;
+  box-shadow:
+    0 0 10px rgba(140, 240, 195, 0.95),
+    0 2px 18px rgba(140, 240, 195, 0.78);
+  pointer-events: none;
+}
+
+.glass-nav[data-cols="5"] .glass-nav-indicator::before {
+  width: 22px;
+}
+
+/* Kerucut cahaya spotlight yang menyorot ikon & label di bawahnya */
+.glass-nav-indicator::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88%, 78px);
+  clip-path: polygon(31% 0%, 69% 0%, 100% 100%, 0% 100%);
+  -webkit-clip-path: polygon(31% 0%, 69% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(140, 240, 195, 0.44) 0%,
+    rgba(140, 240, 195, 0.17) 54%,
+    rgba(140, 240, 195, 0.0) 100%
+  );
+  pointer-events: none;
+}
+
+.glass-nav-tab {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 7px 2px 5px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  color: rgba(255, 253, 249, 0.56);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.22s ease, text-shadow 0.22s ease;
+}
+
+.glass-nav-tab svg,
+.glass-nav-tab span,
+.nav-badge-dot {
+  pointer-events: none;
+}
+
+.glass-nav[data-cols="5"] .glass-nav-tab {
+  font-size: 9.8px;
+}
+
+.glass-nav-tab svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease;
+}
+
+.glass-nav-tab:hover {
+  color: rgba(255, 253, 249, 0.86);
+}
+
+.glass-nav-tab.active {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(140, 240, 195, 0.65);
+}
+
+.glass-nav-tab.active svg {
+  color: #A7F3D0;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 6px rgba(140, 240, 195, 0.72));
+}
+
+.nav-badge-dot {
+  position: absolute;
+  top: 7px;
+  left: calc(50% + 7px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF6B35;
+  box-shadow: 0 0 0 2px rgba(15, 36, 29, 0.85);
+}

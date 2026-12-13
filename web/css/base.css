@@ -1,0 +1,66 @@
+:root {
+  --bg-page: #EBE6DC;
+  --bg-canvas: #F8F5EE;
+  --bg-card: #FFFDF9;
+  --emerald-dark: #0F241D;
+  --emerald-mid: #193B2F;
+  --emerald-soft: #E5EFEA;
+  --blue-glow: #38BDF8;
+  --blue-glow-deep: #0284C7;
+  --sambal-orange: #E85D2A;
+  --sambal-hover: #CF4B1B;
+  --sambal-soft: #FDECE6;
+  --gold-accent: #D99B26;
+  --text-main: #18201C;
+  --text-muted: #5F6B65;
+  --border-subtle: #E4DDD0;
+  --danger: #C93B3B;
+  --danger-soft: #FEE2E2;
+  --success: #1E7A56;
+  --shadow-card: 0 4px 16px rgba(15, 36, 29, 0.06);
+  --shadow-float: 0 12px 32px rgba(10, 22, 18, 0.32);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Container Mobile-First */
+.app-shell {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-canvas);
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+  padding-bottom: 168px;
+}
+
+.app-shell.staff-mode {
+  max-width: 780px;
+  padding-bottom: 48px;
+}
+
